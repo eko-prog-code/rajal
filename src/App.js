@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Link, Routes, Route } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { Button, Card, Row, Col } from 'react-bootstrap';
+import { Card, Row, Col } from 'react-bootstrap';
 import ContactSearch from './../src/components/ContactSearch';
-import Zoom from 'react-image-zoom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faPhone, // Ikon telepon
+  faCalendarAlt, // Ikon kalender
+  faClock, // Ikon jam
+} from '@fortawesome/free-solid-svg-icons'; // Mengimpor ikon dari FontAwesome
+import './App.css'; // Impor file CSS Anda
 
 function App() {
   const [showContactSearch, setShowContactSearch] = useState(false);
@@ -36,85 +42,62 @@ function App() {
 
       <div className="container mt-4">
         <Row>
-          {/* Card Menu - Hanya tampil di tampilan mobile */}
-          <Col xs={12} className="mb-4 d-md-none">
+          {/* Card Menu - Tampil di semua perangkat */}
+          <Col xs={12} className="mb-4">
             <Card className="mobile-card">
               <Card.Body>
-                <Card.Title>Menu</Card.Title>
-                <Button
-                  variant="primary"
-                  size="lg"
-                  className={`mt-3 ${showContactSearch ? 'w-100' : ''}`}
-                  onClick={toggleContactSearch}
-                >
-                  {showContactSearch ? 'Sembunyikan' : 'Cari No Ext Ruangan'}
-                </Button>
-                <Button
-                  variant="danger"
-                  size="lg"
-                  className={`mt-3 ${showImage1 ? 'w-100' : ''}`}
-                  onClick={toggleImage1}
-                >
-                  {showImage1 ? 'Sembunyikan' : 'Jadwal Dokter'}
-                </Button>
-                <Button
-                  variant="warning"
-                  size="lg"
-                  className={`mt-3 ${showImage2 ? 'w-100' : ''}`}
-                  onClick={toggleImage2}
-                >
-                  {showImage2 ? 'Sembunyikan' : 'Jam Dinas'}
-                </Button>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-        <Row>
-          {/* Card 1 - Hanya tampil di tampilan desktop */}
-          <Col xs={12} md={4} className="mb-4 d-none d-md-block">
-            <Card className="mobile-card">
-              <Card.Body>
-                <Card.Title>Cari no extension ruangan</Card.Title>
-                <Button
-                  variant="primary"
-                  size="lg"
-                  className={`mt-3 ${showContactSearch ? 'w-100' : ''}`}
-                  onClick={toggleContactSearch}
-                >
-                  {showContactSearch ? 'Sembunyikan' : 'Tampilkan'}
-                </Button>
-              </Card.Body>
-            </Card>
-          </Col>
-          {/* Card 2 - Hanya tampil di tampilan desktop */}
-          <Col xs={12} md={4} className="mb-4 d-none d-md-block">
-            <Card className="mobile-card">
-              <Card.Body>
-                <Card.Title>Melihat Jadwal Dokter</Card.Title>
-                <Button
-                  variant="danger"
-                  size="lg"
-                  className={`mt-3 ${showImage1 ? 'w-100' : ''}`}
-                  onClick={toggleImage1}
-                >
-                  {showImage1 ? 'Sembunyikan' : 'Tampilkan'}
-                </Button>
-              </Card.Body>
-            </Card>
-          </Col>
-          {/* Card 3 - Hanya tampil di tampilan desktop */}
-          <Col xs={12} md={4} className="mb-4 d-none d-md-block">
-            <Card className="mobile-card">
-              <Card.Body>
-                <Card.Title>Melihat Jam Dinas</Card.Title>
-                <Button
-                  variant="warning"
-                  size="lg"
-                  className={`mt-3 ${showImage2 ? 'w-100' : ''}`}
-                  onClick={toggleImage2}
-                >
-                  {showImage2 ? 'Sembunyikan' : 'Tampilkan'}
-                </Button>
+                <Card.Title className="text-center mb-4">Menu</Card.Title>
+                <div className="d-flex justify-content-between align-items-center mb-3">
+                  <FontAwesomeIcon
+                    icon={faPhone}
+                    size="lg"
+                    className={`icon ${
+                      showContactSearch ? 'text-primary' : 'text-secondary'
+                    }`}
+                  />
+                  <button
+                    className={`btn-card ${
+                      showContactSearch ? 'btn-primary' : 'btn-secondary'
+                    }`}
+                    onClick={toggleContactSearch}
+                  >
+                    Cari No Ext Ruangan
+                  </button>
+                </div>
+                <div className="d-flex justify-content-between align-items-center mb-3">
+                  <FontAwesomeIcon
+                    icon={faCalendarAlt}
+                    size="lg"
+                    className={`icon ${
+                      showImage1 ? 'text-danger' : 'text-secondary'
+                    }`}
+                  />
+                  <button
+                    className={`btn-card ${
+                      showImage1 ? 'btn-danger' : 'btn-secondary'
+                    }`}
+                    onClick={toggleImage1}
+                  >
+                    Jadwal Dokter
+                  </button>
+                </div>
+                <div className="d-flex justify-content-between align-items-center">
+                  <FontAwesomeIcon
+                    icon={faClock}
+                    size="lg"
+                    className={`icon ${
+                      showImage2 ? 'text-warning' : 'text-secondary'
+                    }`}
+                  />
+                  <button
+                    className={`btn-card ${
+                      showImage2 ? 'btn-warning' : 'btn-secondary'
+                    }`}
+                    onClick={toggleImage2}
+                  >
+                    Jam Dinas
+                  </button>
+                </div>
               </Card.Body>
             </Card>
           </Col>

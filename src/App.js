@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
-import 'bootstrap/dist/css/bootstrap.min.css';
 import { Card, Row, Col } from 'react-bootstrap';
 import ContactSearch from './components/ContactSearch';
 import DoctorScheduleSearch from './components/DoctorScheduleSearch';
@@ -51,7 +50,8 @@ function App() {
                     }`}
                   />
                   <button
-                    className={`btn-card ${
+                    type="button"
+                    className={`btn btn-card ${
                       showContactSearch ? 'btn-primary' : 'btn-secondary'
                     }`}
                     onClick={toggleContactSearch}
@@ -68,7 +68,8 @@ function App() {
                     }`}
                   />
                   <button
-                    className={`btn-card ${
+                    type="button"
+                    className={`btn btn-card ${
                       showImage1 ? 'btn-danger' : 'btn-secondary'
                     }`}
                     onClick={toggleImage1}

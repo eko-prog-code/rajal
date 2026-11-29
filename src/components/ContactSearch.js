@@ -21,7 +21,6 @@ import {
   faSearch,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
-import 'bootstrap/dist/css/bootstrap.min.css';
 
 const RTDB_BASE_URL =
   'https://caritau-22a5b-default-rtdb.firebaseio.com/produk';

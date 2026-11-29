@@ -18,7 +18,6 @@ import {
   faUserDoctor,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
-import 'bootstrap/dist/css/bootstrap.min.css';
 
 const JADWAL_RTDB_URL =
   'https://caritau-22a5b-default-rtdb.firebaseio.com/jadwal_praktek_dokter.json';

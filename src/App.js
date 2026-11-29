@@ -3,12 +3,13 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Card, Row, Col } from 'react-bootstrap';
 import ContactSearch from './components/ContactSearch';
+import DoctorScheduleSearch from './components/DoctorScheduleSearch';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faPhone, // Ikon telepon
-  faCalendarAlt, // Ikon kalender
-} from '@fortawesome/free-solid-svg-icons'; // Mengimpor ikon dari FontAwesome
-import './App.css'; // Impor file CSS Anda
+  faPhone,
+  faCalendarAlt,
+} from '@fortawesome/free-solid-svg-icons';
+import './App.css';
 
 function App() {
   const [showContactSearch, setShowContactSearch] = useState(true);
@@ -27,16 +28,20 @@ function App() {
   return (
     <Router>
       <div className="text-center mt-5">
-        <h3>RAJAL APP</h3>
+        <h3 className="fw-bold mb-1">RAJAL APP</h3>
+        <p className="text-muted small mb-0">
+          RS Bayukarta · Pelayanan Rawat Jalan
+        </p>
       </div>
 
       <div className="container mt-4">
         <Row>
-          {/* Card Menu - Tampil di semua perangkat */}
           <Col xs={12} className="mb-4">
             <Card className="mobile-card">
               <Card.Body>
-                <Card.Title className="text-center mb-4">Menu</Card.Title>
+                <Card.Title className="text-center fw-bold mb-4">
+                  Menu
+                </Card.Title>
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <FontAwesomeIcon
                     icon={faPhone}
@@ -80,15 +85,7 @@ function App() {
       <div className="container mt-4">
         {showContactSearch && <ContactSearch />}
 
-        {showImage1 && (
-          <div className="text-center mt-3">
-            <img
-              src="https://firebasestorage.googleapis.com/v0/b/caritau-22a5b.appspot.com/o/Jadwal%20dokter%20edisi%20Juni%202023.jpg?alt=media&token=8b4901e3-289c-40b8-95dd-bde4a199e560"
-              alt="Jadwal Dokter"
-              style={{ maxWidth: '100%' }}
-            />
-          </div>
-        )}
+        {showImage1 && <DoctorScheduleSearch />}
       </div>
     </Router>
   );

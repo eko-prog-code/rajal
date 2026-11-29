@@ -1,46 +1,70 @@
-/* Tambahkan CSS ini ke file CSS Anda atau gunakan inline styling */
-
 /* Warna Tombol */
 .btn-card {
-  background-color: #3498db; /* Warna latar belakang tombol */
-  color: #ffffff; /* Warna teks tombol */
-  border: none; /* Hapus border tombol */
-  padding: 10px 20px; /* Padding tombol */
-  border-radius: 5px; /* Sudut tombol */
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Shadow tombol */
+  min-width: 190px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
 }
 
-/* Warna tombol saat di-hover */
 .btn-card:hover {
-  background-color: #2980b9; /* Warna latar belakang tombol saat di-hover */
+  transform: translateY(-1px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.12);
+  opacity: 0.95;
 }
 
 /* Ikon */
 .icon {
-  margin-right: 10px; /* Jarak antara ikon dan teks tombol */
-}
-
-/* Ubah warna teks ikon saat tombol aktif */
-.btn-primary .icon,
-.btn-danger .icon {
-  color: #ffffff;
-}
-
-/* Tambahkan CSS ini ke file Anda untuk mengubah warna teks ikon saat tombol aktif */
-.text-primary .icon,
-.text-danger .icon {
-  color: #ffffff;
+  margin-right: 10px;
 }
 
 /* Style Card */
 .mobile-card {
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Shadow card */
-  padding: 20px; /* Padding card */
-  border-radius: 10px; /* Sudut card */
+  box-shadow: 0px 4px 16px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e9ecef;
+  padding: 12px 16px;
+  border-radius: 12px;
 }
 
-.extension-card {
-  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.08);
-  border-radius: 8px;
+.extension-card,
+.doctor-schedule-card {
+  box-shadow: 0px 2px 10px rgba(15, 23, 42, 0.05);
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.extension-card:hover,
+.doctor-schedule-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 18px rgba(15, 23, 42, 0.09);
+}
+
+.schedule-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.schedule-day-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.schedule-day-label {
+  font-weight: 600;
+  color: #495057;
+}
+
+.schedule-day-time {
+  text-align: right;
 }

@@ -3,6 +3,7 @@ import axios from 'axios';
 import {
   Container,
   FormControl,
+  InputGroup,
   Card,
   Row,
   Col,
@@ -17,6 +18,8 @@ import {
   faPencil,
   faTrash,
   faPlus,
+  faSearch,
+  faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
@@ -190,7 +193,7 @@ const ContactSearch = () => {
   };
 
   return (
-    <Container className="pb-5">
+    <Container className="pb-5 px-0">
       {feedback && (
         <Alert
           variant={feedback.type}
@@ -203,15 +206,29 @@ const ContactSearch = () => {
       )}
 
       <div className="d-flex flex-column flex-sm-row gap-2 align-items-stretch align-items-sm-center my-4">
-        <FormControl
-          type="text"
-          value={query}
-          placeholder="Cari Nama Ruangan atau No Ext..."
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <InputGroup>
+          <InputGroup.Text className="bg-white">
+            <FontAwesomeIcon icon={faSearch} className="text-muted" />
+          </InputGroup.Text>
+          <FormControl
+            type="text"
+            value={query}
+            placeholder="Cari Nama Ruangan atau No Ext..."
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {query && (
+            <Button
+              variant="outline-secondary"
+              onClick={() => setQuery('')}
+              aria-label="Hapus pencarian"
+            >
+              <FontAwesomeIcon icon={faXmark} />
+            </Button>
+          )}
+        </InputGroup>
         <Button
           variant="success"
-          className="text-nowrap d-flex align-items-center justify-content-center"
+          className="text-nowrap d-flex align-items-center justify-content-center px-3"
           onClick={openAddModal}
         >
           <FontAwesomeIcon icon={faPlus} className="me-2" />
@@ -235,9 +252,14 @@ const ContactSearch = () => {
               <Card className="h-100 extension-card">
                 <Card.Body className="d-flex flex-column justify-content-between">
                   <div>
-                    <Card.Title className="mb-2">{contact.title}</Card.Title>
+                    <Card.Title className="fs-6 fw-bold mb-2">
+                      {contact.title}
+                    </Card.Title>
                     <Card.Text className="text-secondary mb-3">
-                      Nomor Extension: <strong>{contact.desc}</strong>
+                      Nomor Extension:{' '}
+                      <strong className="text-primary font-mono-tabular">
+                        {contact.desc}
+                      </strong>
                     </Card.Text>
                   </div>
                   <div className="d-flex justify-content-end gap-2">
